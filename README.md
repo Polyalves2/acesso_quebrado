@@ -85,7 +85,7 @@ As credenciais são exclusivamente fictícias e destinadas ao ambiente do sistem
 Endpoint:
 
 ```http
-GET /api/vulneravel/usuarios/2
+GET /api/vulneravel/usuario/2
 ```
 
 Maria está autenticada, mas consegue consultar o perfil de Ana porque o backend não verifica se ela possui autorização para acessar o recurso solicitado.
@@ -101,7 +101,7 @@ Resultado esperado:
 Endpoint:
 
 ```http
-GET /api/corrigido/usuarios/2
+GET /api/corrigido/usuario/2
 ```
 
 O backend compara o identificador da usuária autenticada com o identificador do perfil solicitado.
@@ -123,13 +123,13 @@ Depois, envie as requisições:
 **Rota vulnerável:**
 
 ```bash
-curl -i -b cookies.txt http://localhost:3000/api/vulneravel/usuarios/2
+curl -i -b cookies.txt http://localhost:3000/api/vulneravel/usuario/2
 ```
 
 **Rota corrigida:**
 
 ```bash
-curl -i -b cookies.txt http://localhost:3000/api/corrigido/usuarios/2
+curl -i -b cookies.txt http://localhost:3000/api/corrigido/usuario/2
 ```
 
 Para obter o arquivo de sessão, primeiro faça login e salve o cookie:
